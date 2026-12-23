@@ -1,0 +1,17 @@
+:root{color-scheme:only light}
+.product-vip__description *{background:none!important}
+.product-vip__container>div:not(.product-vip__left-container):has(>.product-vip__description)::before{content:"Informaci\F3n del producto";display:block;margin:0 0 28px;padding:0 0 14px;font-size:15px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:#1a1714;background:linear-gradient(#1a1714,#1a1714) 0 100%/263px 3px no-repeat,linear-gradient(#e3ded6,#e3ded6) 0 100%/100% 1px no-repeat}
+.product-vip__description::before{content:var(--hay);display:block;aspect-ratio:var(--rm);margin:0 0 24px;border-radius:14px;background:var(--nm) 0 0/100% auto no-repeat}
+.product-vip__description::after{content:var(--hay);display:block;aspect-ratio:var(--ra);margin:28px 0 0;border-radius:14px;background:var(--ac) 0 0/100% auto no-repeat}
+@media(min-width:960px){
+.product-vip__left-container .product-vip__description{display:none!important}
+.product-vip__container>div:not(.product-vip__left-container):has(>.product-vip__description){display:block!important;box-sizing:border-box;padding-left:87px;padding-right:46px}
+.product-vip__container>div>.product-vip__description{display:grid;grid-template-columns:var(--cols,minmax(0,1fr));grid-template-rows:repeat(29,auto) 1fr;column-gap:48px;align-items:start}
+.product-vip__container>div>.product-vip__description>*{grid-column:1}
+.product-vip__description::before{grid-column:1;aspect-ratio:var(--rc);background-image:var(--nc)}
+.product-vip__description::after{grid-column:2;grid-row:1/span 30;margin:0}
+}
+@media(min-width:1200px){.product-vip__container>div:not(.product-vip__left-container):has(>.product-vip__description){padding-left:134px;padding-right:64px}}
+body:has(#add_to_cart-form input[name="product"][value="29358034"]){--hay:"";--cols:minmax(0,1.35fr) minmax(0,1fr);--nc:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9-pm-night-out-compu.webp?v=f54cc0);--nm:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9-pm-night-out-celu.webp?v=6bc87a);--ac:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9-pm-night-out-acordes.webp?v=bd5a58);--rc:1130/702;--rm:945/1378;--ra:945/622}
+body:has(#add_to_cart-form input[name="product"][value="25482710"]){--hay:"";--cols:minmax(0,1.35fr) minmax(0,1fr);--nc:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9am-dive-compu.webp?v=cf34f2);--nm:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9am-dive-celu.webp?v=1f9d9f);--ac:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9am-dive-acordes.webp?v=e0066a);--rc:1130/614;--rm:945/1260;--ra:945/622}
+body:has(#add_to_cart-form input[name="product"][value="28245534"]){--hay:"";--cols:minmax(0,1.35fr) minmax(0,1fr);--nc:url(https://sebastianteng.github.io/teng-decant-fotos/notas/ace-compu.webp?v=a8ea2a);--nm:url(https://sebastianteng.github.io/teng-decant-fotos/notas/ace-celu.webp?v=68165d);--ac:url(https://sebastianteng.github.io/teng-decant-fotos/notas/ace-acordes.webp?v=fad5ce);--rc:1130/438;--rm:945/1142;--ra:945/622}
