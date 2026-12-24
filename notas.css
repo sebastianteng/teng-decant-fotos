@@ -37,6 +37,12 @@ h1.product-vip__title{font-size:38px!important}
 .block-carrousel__slider ul:has(>li:nth-child(2):last-child)>li:nth-child(1) img{content:url("https://sebastianteng.github.io/teng-decant-fotos/banner-celu-1.jpg")}
 .block-carrousel__slider ul:has(>li:nth-child(2):last-child)>li:nth-child(2) img{content:url("https://sebastianteng.github.io/teng-decant-fotos/banner-celu-2.jpg")}
 }
+@media(min-width:960px){#tdt:not(.full){scroll-margin-top:112px}}
+body #add_to_cart-btn{border-radius:2px!important;background:#1a1714!important}
+body #add_to_cart-btn:hover{background:#3a322b!important}
+.product-vip__container .field__input.border-radius{border-radius:2px!important;border-color:#cbc1b3!important}
+.product-vip__container .field__input--right-button.border-radius{border-radius:2px 0 0 2px!important}
+body #shipment_cost-btn{border-radius:0 2px 2px 0!important;border-color:#cbc1b3!important}
 body:has(#add_to_cart-form input[name="product"][value="29358034"]){--ins:"Inspirado en Boss The Scent Elixir For Him de Hugo Boss";--hay:"";--cols:minmax(0,1.683fr) minmax(0,1fr);--nc:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9-pm-night-out-compu.webp?v=274e23);--nm:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9-pm-night-out-celu.webp?v=ee9e6c);--ac:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9-pm-night-out-acordes.webp?v=0cb08b);--rc:1130/702;--rm:945/1378;--ra:945/622}
 body:has(#add_to_cart-form input[name="product"][value="25482710"]){--ins:"Inspirado en Y de Yves Saint Laurent";--hay:"";--cols:minmax(0,1.683fr) minmax(0,1fr);--nc:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9am-dive-compu.webp?v=a919df);--nm:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9am-dive-celu.webp?v=844c7b);--ac:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9am-dive-acordes.webp?v=2c6f9c);--rc:1130/614;--rm:945/1260;--ra:945/622}
 body:has(#add_to_cart-form input[name="product"][value="28245534"]){--ins:"Inspirado en By the Fireplace de Maison Margiela";--hay:"";--cols:minmax(0,1.683fr) minmax(0,1fr);--nc:url(https://sebastianteng.github.io/teng-decant-fotos/notas/ace-compu.webp?v=8b74b6);--nm:url(https://sebastianteng.github.io/teng-decant-fotos/notas/ace-celu.webp?v=79ed85);--ac:url(https://sebastianteng.github.io/teng-decant-fotos/notas/ace-acordes.webp?v=d4b788);--rc:1130/438;--rm:945/1142;--ra:945/622}
