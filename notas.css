@@ -49,6 +49,48 @@ html:has(link[rel=canonical][href*="5ml"]) .product-vip__right-container .produc
 @media(max-width:959px){
 html:has(link[rel=canonical][href*="5ml"]) .product-vip__right-container .product-vip__price::after{margin-left:10px!important;padding-left:10px;font-size:12px!important;letter-spacing:-.01em}
 }
+body:has(#tdt) .header-menu{background:#f6f3ee!important;border-color:#e6dfd4!important}
+body:has(#tdt) .header-menu img{mix-blend-mode:multiply}
+#mobile-menu-sidenav li:has(>a[href$="/combos"]),.header-menu__desktop li:has(>a[href$="/combos"]){display:none!important}
+#mobile-menu-sidenav .mobile-menu-sidenav__offcanvas-bar{background:#f6f3ee!important;width:min(330px,86vw);padding:26px 24px 40px!important;color:#1a1714}
+#mobile-menu-sidenav .mobile-menu-sidenav__offcanvas-close{top:24px;right:20px;padding:8px;color:#1a1714}
+#mobile-menu-sidenav .mobile-menu-sidenav__menu{margin-top:0!important;padding-top:0!important}
+#mobile-menu-sidenav .mobile-menu-sidenav__menu::before{content:"";display:block;width:150px;height:50px;margin:0 0 22px -20px;background:url("https://d22fxaf9t8d39k.cloudfront.net/118a903cc8477f0147937ef8c5a1d49b1b7ca507fe45f7806c57e705be3a30d8437176.png") 0 50%/contain no-repeat;mix-blend-mode:multiply}
+#mobile-menu-sidenav a{color:#1a1714!important;text-transform:none}
+#mobile-menu-sidenav .mobile-menu-sidenav__list>li{margin:0;padding:0}
+#mobile-menu-sidenav .mobile-menu-sidenav__list>li:not(.mobile-menu-sidenav__list-item--divider):not(.mobile-menu-sidenav__list-item--divider~li){border-bottom:1px solid #e3dacd}
+#mobile-menu-sidenav .mobile-menu-sidenav__list>li>a{padding:13px 0!important;font-family:"Cormorant Garamond",Georgia,serif;font-size:27px;font-weight:500;line-height:1.1}
+#mobile-menu-sidenav .mobile-menu-sidenav__list>li.mobile-menu-sidenav__list-item--divider{height:20px;border:0;background:none}
+#mobile-menu-sidenav .mobile-menu-sidenav__list>li.mobile-menu-sidenav__list-item--divider~li>a{padding:9px 0!important;font-family:"Work Sans",sans-serif;font-size:15px;font-weight:400;color:#6f675e!important}
+#mobile-menu-sidenav .mobile-menu-sidenav__sublist{padding:0 0 12px!important;margin:0}
+#mobile-menu-sidenav .mobile-menu-sidenav__sublist li{margin:0!important;padding:0!important}
+#mobile-menu-sidenav .mobile-menu-sidenav__sublist a{padding:10px 0!important;font-family:"Work Sans",sans-serif;font-size:16px;font-weight:400;line-height:1.3}
+#mobile-menu-sidenav .mobile-menu-sidenav__sublist .mobile-menu-sidenav__sublist{padding:0 0 8px 16px!important;border-left:1px solid #d9cdbc}
+#mobile-menu-sidenav .mobile-menu-sidenav__sublist .mobile-menu-sidenav__sublist a{padding:8px 0!important;font-size:15px;color:#5c5148!important}
+#mobile-menu-sidenav .uk-open>a:not(.x){color:#6b4a2e!important}
+#mobile-menu-sidenav .uk-parent>a{display:flex!important;align-items:center;justify-content:space-between}
+#mobile-menu-sidenav .uk-parent>a::after{float:none!important;flex:none;width:24px!important;height:24px!important;margin:0 -4px 0 0!important;background-position:50% 50%!important}
+#mobile-menu-sidenav li:has(>ul a[href*="/dupe-de-marcas/"]):not(.mobile-menu-sidenav__list>li)>a{font-size:0}
+#mobile-menu-sidenav li:has(>ul a[href*="/dupe-de-marcas/"]):not(.mobile-menu-sidenav__list>li)>a::before{content:"Inspirado en";font-size:16px}
+.header-menu__desktop .header-menu__desktop-list{flex-wrap:nowrap!important}
+.header-menu__desktop .desktop-list__item>a{display:flex!important;align-items:center;gap:5px;font-size:14px!important;letter-spacing:.05em;white-space:nowrap}
+.header-menu__desktop .desktop-list__item:hover{background:none!important}
+.header-menu__desktop .desktop-list__item:hover>a{background:none!important;color:#6b4a2e!important}
+.header-menu__desktop .desktop-list__down-icon{font-size:10px!important;margin-left:6px!important}
+.header-menu__desktop ul.nav{box-sizing:border-box;width:230px!important;min-width:0!important;background:#f6f3ee!important;border:1px solid #e3dacd!important;border-radius:2px!important;box-shadow:0 14px 34px rgba(60,45,30,.10)!important;padding:10px 0!important}
+.header-menu__desktop ul.nav li{box-sizing:border-box;width:100%!important;padding:0!important;margin:0!important;background:none!important;border:0!important}
+.header-menu__desktop ul.nav li>a{box-sizing:border-box;width:100%!important;min-width:0!important;margin:0!important;display:flex!important;align-items:center;justify-content:space-between;gap:18px;padding:10px 20px!important;font-size:15px!important;font-weight:400;line-height:1.3;letter-spacing:0;text-transform:none!important;text-align:left!important;color:#1a1714!important}
+.header-menu__desktop ul.nav li:hover>a{background:#ece5d9!important;color:#6b4a2e!important}
+.header-menu__desktop .desktop-list__right-icon{position:static!important;font-size:10px!important;margin:0!important;transform:none!important}
+.header-menu__desktop ul.nav li>a[href$="/dupe-de-marcas"]{font-size:0!important}
+.header-menu__desktop ul.nav li>a[href$="/dupe-de-marcas"]::before{content:"Inspirado en";font-size:15px;line-height:1.3;margin-right:auto}
+.header-menu__desktop ul.nav.first>li{position:static!important}
+.header-menu__desktop ul.nav.first ul.nav{top:-1px!important;left:100%!important;margin:0!important;min-height:calc(100% + 2px)}
+.header-menu__desktop li:has(>a[href$="/por-marca"])>ul.nav{width:420px!important;columns:2;column-gap:0}
+.header-menu__desktop li:has(>a[href$="/dupe-de-marcas"])>ul.nav{width:630px!important;columns:3;column-gap:0}
+.header-menu__desktop ul.nav.first ul.nav li{break-inside:avoid}
+.header-menu__desktop ul.nav.first ul.nav li>a{padding:8px 10px 8px 20px!important;font-size:14.5px!important;white-space:nowrap}
+@media(max-width:1199px){.header-menu__desktop .desktop-list__item>a{font-size:13px!important;letter-spacing:.02em;padding-left:9px!important;padding-right:9px!important}}
 body:has(#add_to_cart-form input[name="product"][value="29358034"]){--ins:"Inspirado en Boss The Scent Elixir For Him de Hugo Boss";--hay:"";--cols:minmax(0,1.683fr) minmax(0,1fr);--nc:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9-pm-night-out-compu.webp?v=274e23);--nm:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9-pm-night-out-celu.webp?v=ee9e6c);--ac:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9-pm-night-out-acordes.webp?v=0cb08b);--rc:1130/702;--rm:945/1378;--ra:945/622}
 body:has(#add_to_cart-form input[name="product"][value="25482710"]){--ins:"Inspirado en Y de Yves Saint Laurent";--hay:"";--cols:minmax(0,1.683fr) minmax(0,1fr);--nc:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9am-dive-compu.webp?v=a919df);--nm:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9am-dive-celu.webp?v=844c7b);--ac:url(https://sebastianteng.github.io/teng-decant-fotos/notas/9am-dive-acordes.webp?v=2c6f9c);--rc:1130/614;--rm:945/1260;--ra:945/622}
 body:has(#add_to_cart-form input[name="product"][value="28245534"]){--ins:"Inspirado en By the Fireplace de Maison Margiela";--hay:"";--cols:minmax(0,1.683fr) minmax(0,1fr);--nc:url(https://sebastianteng.github.io/teng-decant-fotos/notas/ace-compu.webp?v=8b74b6);--nm:url(https://sebastianteng.github.io/teng-decant-fotos/notas/ace-celu.webp?v=79ed85);--ac:url(https://sebastianteng.github.io/teng-decant-fotos/notas/ace-acordes.webp?v=d4b788);--rc:1130/438;--rm:945/1142;--ra:945/622}
