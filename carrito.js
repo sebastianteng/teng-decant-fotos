@@ -54,3 +54,34 @@ e.textContent='#tdcar{margin:2px 0 18px;font-size:14px;line-height:1.35;color:#6
 +'#cart-sidenav #start_checkout-btn{border-radius:2px!important;background:#1a1714!important}';
 d.head.appendChild(e);
 })(window,document);
+/* Teng Decant: "Vistos hace poco" al final de cada producto. Se guarda solo en el navegador del cliente. */
+(function(w,d){
+var K='tdvistos';
+function leer(){try{var l=JSON.parse(localStorage.getItem(K));return Array.isArray(l)?l.filter(function(x){return x&&/^\//.test(x.u)&&/^https:/.test(x.i)&&x.n}):[]}catch(x){return[]}}
+function armar(){
+var s=d.querySelector('section.product-vip'),t=d.querySelector('h1.product-vip__title'),m=d.querySelector('meta[property="og:image"]');
+if(!s||!t||!m||d.getElementById('tdvis'))return;
+var u=location.pathname.replace(/\/$/,''),l=leer().filter(function(x){return x.u!==u});
+if(l.length){
+var c=d.createElement('div'),h=d.createElement('h2'),f=d.createElement('div');
+c.id='tdvis';h.textContent='Vistos hace poco';c.appendChild(h);c.appendChild(f);
+l.slice(0,4).forEach(function(x){
+var a=d.createElement('a'),i=d.createElement('img'),p=d.createElement('span');
+a.href=x.u;i.src=x.i;i.alt='';i.loading='lazy';p.textContent=x.n;
+i.onerror=function(){a.remove();if(!f.children.length)c.remove()};
+a.appendChild(i);a.appendChild(p);f.appendChild(a)});
+s.appendChild(c)}
+l.unshift({u:u,n:t.textContent.trim().replace(/\s*5\s*ml$/i,''),i:m.content});
+try{localStorage.setItem(K,JSON.stringify(l.slice(0,5)))}catch(x){}}
+var e=d.createElement('style');
+e.textContent='#tdvis{margin-top:48px;padding-top:28px;border-top:1px solid #e6e1d9}'
++'#tdvis h2{margin:0 0 18px;font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:500;line-height:1.1;color:#1a1714}'
++'#tdvis div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}'
++'#tdvis a{color:#1a1714;text-decoration:none;font-size:15px;line-height:1.35}'
++'#tdvis a:hover span,#tdvis a:focus-visible span{text-decoration:underline;text-underline-offset:3px}'
++'#tdvis img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}'
++'@media(min-width:960px){#tdvis{margin-left:5%;margin-right:5%}}'
++'@media(max-width:639px){#tdvis{margin-top:32px}#tdvis div{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}';
+d.head.appendChild(e);
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',armar);else armar();
+})(window,document);
