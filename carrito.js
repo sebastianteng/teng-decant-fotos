@@ -85,3 +85,86 @@ e.textContent='#tdvis{margin-top:48px;padding-top:28px;border-top:1px solid #e6e
 d.head.appendChild(e);
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',armar);else armar();
 })(window,document);
+/* Teng Decant: pagina de cada perfume. Para que sirve, datos de compra y descripcion plegada. Sale solo en los perfumes nuevos. */
+(function(w,d){
+var API='/v4/product/category?filter_page=0&filter_order=4&filter_categories%5B%5D=';
+var BASE='https://sebastianteng.github.io/teng-decant-fotos/';
+/* letra: categoria de la tienda. Mayuscula = clima, minuscula = ocasion */
+var CAT={C:4536299,T:4536300,F:4536298,t:4536291,o:4536292,g:4536293,n:4536294,c:4536295};
+function el(t,c,x){var e=d.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function frase(s){
+function h(l){return s.indexOf(l)>=0}
+var k=[],o=[];
+if(h('C')&&h('T')&&h('F'))k.push('Todo el año');
+else{if(h('C'))k.push('Calor');if(h('T'))k.push(k.length?'templado':'Templado');if(h('F'))k.push(k.length?'frío':'Frío')}
+if(h('t'))o.push('Uso diario');else{if(h('o'))o.push('Oficina');if(h('g'))o.push('gym')}
+if(h('n'))o.push('noche');if(h('c'))o.push('citas');
+o=o.slice(0,2);if(o[0])o[0]=o[0].charAt(0).toUpperCase()+o[0].slice(1);
+return[k.join(' y '),o.join(' y ')].filter(Boolean).join(' · ')}
+/* perfume que no esta en la lista: preguntarle a la tienda (trae primero lo mas nuevo). Queda recordado mientras dura la visita */
+function preguntar(id){
+var K='tdusos'+id,g;try{g=sessionStorage.getItem(K)}catch(x){}
+if(g)return Promise.resolve(g);
+var r='',mal=false,p=Promise.resolve();
+Object.keys(CAT).forEach(function(l){p=p.then(function(){return w.fetch(API+CAT[l],{credentials:'same-origin'}).then(function(z){return z.json()}).then(function(j){
+var a=Array.isArray(j)?j:Array.isArray(j.data)?j.data:(j.data&&j.data.data)||[];
+if(a.some(function(z){return String(z.idProductos)===id}))r+=l}).catch(function(){mal=true})})});
+return p.then(function(){if(r&&!mal)try{sessionStorage.setItem(K,r)}catch(x){}return r})}
+function producto(){
+var f=d.getElementById('add_to_cart-form'),i=f&&f.querySelector('input[name="product"]'),pr=d.querySelector('.product-vip__right-container .product-vip__price');
+if(!f||!i||!pr||d.getElementById('tdpr'))return;
+var id=i.value;
+d.documentElement.classList.add('tdpr');
+var u=el('p');u.id='tdpr';pr.parentNode.insertBefore(u,pr.nextSibling);
+w.fetch(BASE+'usos.json').then(function(r){return r.json()}).catch(function(){return{}}).then(function(j){return j[id]||preguntar(id)}).then(function(s){u.textContent=frase(s||'')});
+var l=el('ul','tdpr-d');['15% OFF con 3 o más','100% original','Envío gratis a sucursal desde $45.000','Pago por transferencia'].forEach(function(t){l.appendChild(el('li','',t))});f.appendChild(l);
+var li=l.firstChild,ca=d.getElementById('cart-sidenav');llevar(li);
+if(ca)new MutationObserver(function(){llevar(li)}).observe(ca,{childList:true,subtree:true,characterData:true});
+[].forEach.call(d.querySelectorAll('.product-vip__description'),function(c){
+if(!c.textContent.trim())return;
+var x=el('details','tdpr-t');x.appendChild(el('summary','','Descripción'));
+var b=el('div');while(c.firstChild)b.appendChild(c.firstChild);x.appendChild(b);c.appendChild(x);
+/* sin ficha de notas todavia: la descripcion queda abierta */
+function ver(){if(!/url\(/.test(w.getComputedStyle(c,'::before').backgroundImage))x.open=true}
+if(d.readyState==='complete')ver();else w.addEventListener('load',ver)})}
+/* primer renglon: cuanto falta para el 15%, segun lo que hay en el carrito (el descuento lo aplica carrito.js) */
+function llevar(li){
+var n=0;[].forEach.call(d.querySelectorAll('#cart-sidenav .cart-sidenav__product-qty'),function(e){n+=parseInt(e.textContent,10)||0});
+var t=n===1?'Con 2 más, 15% OFF':n===2?'Con 1 más, 15% OFF':'15% OFF con 3 o más';
+if(li.textContent!==t)li.textContent=t}
+var I=function(p){return 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 32\' fill=\'none\' stroke=\'%236b4a2e\' stroke-width=\'1.5\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%3E'+p+'%3C/svg%3E")'};
+var e=d.createElement('style');
+e.textContent='html.tdpr .product-vip__breadcrumb{display:none}'
++'#tdpr{margin:12px 0 0;font-size:15px;line-height:1.45;color:#1a1714;min-height:22px}'
++'html.tdpr .product-vip__fields{margin-top:22px}'
++'html.tdpr .product-vip__right-container #add_to_cart-form::before,html.tdpr .product-vip__right-container #add_to_cart-form::after{display:none!important}'
++'.tdpr-d{list-style:none;margin:20px 0 0;padding:16px 0;border:solid #e6e1d9;border-width:1px 0;font-size:14px;line-height:22px;color:#1a1714}'
++'.tdpr-d li{padding-left:34px;background:0 0/22px no-repeat}.tdpr-d li+li{margin-top:12px}'
++'.tdpr-d li:nth-child(1){font-weight:500;background-image:'+I('%3Cpath d=\'M4 16V5h11l13 13-11 11z\'/%3E%3Ccircle cx=\'10\' cy=\'11\' r=\'2\'/%3E')+'}'
++'.tdpr-d li:nth-child(2){background-image:'+I('%3Cpath d=\'M16 3l10 4v8c0 7-4.5 11.5-10 14C10.5 26.5 6 22 6 15V7z\'/%3E%3Cpath d=\'M11.5 16l3 3 6-6.5\'/%3E')+'}'
++'.tdpr-d li:nth-child(3){background-image:'+I('%3Cpath d=\'M3 8h16v14H3zM19 13h6l4 5v4H19z\'/%3E%3Ccircle cx=\'9\' cy=\'24\' r=\'2.5\'/%3E%3Ccircle cx=\'23.5\' cy=\'24\' r=\'2.5\'/%3E')+'}'
++'.tdpr-d li:nth-child(4){background-image:'+I('%3Cpath d=\'M4 13L16 5l12 8zM7 13v11M13 13v11M19 13v11M25 13v11M4 27h24\'/%3E')+'}'
++'.tdpr-t summary{cursor:pointer;padding:12px 0;font-size:15px;font-weight:500;color:#1a1714}.tdpr-t>div{padding-bottom:12px}'
+/* orden: acordes, notas, descripcion */
++'@media(min-width:960px){html.tdpr .product-vip__container>div>.product-vip__description{direction:rtl;grid-template-rows:auto auto}'
++'html.tdpr .product-vip__container>div>.product-vip__description>*{direction:ltr;grid-column:1/-1;grid-row:2}'
++'html.tdpr .product-vip__description::before{grid-row:1;margin:0 0 16px}html.tdpr .product-vip__description::after{grid-row:1}}'
++'@media(max-width:959px){html.tdpr .product-vip__description{display:flex;flex-direction:column;height:auto}'
++'html.tdpr .product-vip__description.uk-visible\\@m{display:none!important}'
++'html.tdpr .product-vip__description::after{order:-2;margin:0 0 16px}html.tdpr .product-vip__description::before{order:-1;margin:0 0 12px}'
++'html.tdpr section.product-vip{padding-top:16px;margin-top:0}'
++'html.tdpr .product-vip__left-container>.uk-grid{display:flex;flex-wrap:nowrap;gap:10px;margin:0}'
++'html.tdpr .product-vip__left-container>.uk-grid>div{padding:0!important;margin:0!important}'
++'html.tdpr .product-vip__left-container>.uk-grid>div:has(.product__vip-images-grid-wrapper){width:auto;flex:1;min-width:0}'
++'html.tdpr .product-vip__left-container>.uk-grid>div:has(.product-vip__images-grid-horizontal){width:58px;flex:none}'
++'html.tdpr .product-vip__images-scroll-container-horizontal,html.tdpr .product-vip__images-grid-horizontal{height:auto;padding:0;margin:0;overflow:visible}'
++'html.tdpr .product-vip__images-grid-horizontal .product-vip__images-grid-list{flex-direction:column;gap:8px;margin:0;padding:0}'
++'html.tdpr .product-vip__images-grid-horizontal .product-vip__images-grid-list-item{width:58px;height:58px;min-width:0;margin:0;padding:0}'
++'html.tdpr .product-vip__images-grid-horizontal img{width:58px;height:58px}'
++'html.tdpr .product-vip__container>.product-vip__right-container{margin-top:18px!important}'
++'html.tdpr h1.product-vip__title{font-size:36px!important;margin:0}html.tdpr h1.product-vip__title::after{margin-top:6px}'
++'html.tdpr .product-vip__price{margin:10px 0 0}}';
+d.head.appendChild(e);
+var ya=producto;
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ya);else ya();
+})(window,document);
