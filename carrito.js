@@ -168,3 +168,46 @@ d.head.appendChild(e);
 var ya=producto;
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ya);else ya();
 })(window,document);
+/* Teng Decant: la lupa busca en el combo (nombre, marca e "Inspirado en"), el telefono del pie abre WhatsApp y los generos dicen "Ver perfumes" */
+(function(w,d){
+function limpio(t){return (t||'').replace(/\s+/g,' ').trim()}
+/* el combo carga sus perfumes solo: esperar a que esten y abrirlo con lo buscado */
+function buscar(t){
+var n=0,k=setInterval(function(){
+var q=d.getElementById('tdt-q'),b=d.getElementById('tdt-abrir');
+if(++n>300)return clearInterval(k);
+if(!q||!b||!d.querySelector('#tdt .p'))return;
+clearInterval(k);
+q.value=t;
+if(!d.querySelector('#tdt.full'))b.click();
+q.dispatchEvent(new Event('input',{bubbles:true}))},100)}
+function ir(t){location.href='/?q='+encodeURIComponent(t)}
+/* con "atras" se vuelve a la portada: no reabrir lo ya cerrado */
+function llegada(){
+var t=limpio(new URLSearchParams(location.search).get('q'));
+if(location.pathname!=='/'||!t||!d.getElementById('tdt'))return;
+if(history.state&&history.state.tdq)return;
+history.replaceState({tdq:1},'');
+buscar(t)}
+function armar(){
+var f=d.querySelector('.header-search__form'),i=f&&f.querySelector('input[name="q"]');
+if(i){
+f.addEventListener('submit',function(e){var t=limpio(i.value);if(!t)return;e.preventDefault();e.stopImmediatePropagation();ir(t)},true);
+/* sin resultados en la lista que se despliega: ofrecer la busqueda completa */
+new MutationObserver(function(){
+[].forEach.call(d.querySelectorAll('.autocomplete-no-suggestion'),function(c){
+var t=limpio(i.value),a=c.querySelector('a.tdlu');
+if(!t||a&&a.dataset.t===t)return;
+a=d.createElement('a');a.className='tdlu';a.dataset.t=t;a.href='/?q='+encodeURIComponent(t);a.textContent='Ver parecidos a “'+t+'”';
+a.addEventListener('mousedown',function(e){e.preventDefault()});
+c.textContent='';c.appendChild(a)})}).observe(d.body,{childList:true,subtree:true})}
+[].forEach.call(d.querySelectorAll('a[href^="sms:"]'),function(a){a.href='https://wa.me/549'+a.getAttribute('href').replace(/\D/g,'');a.rel='noopener'});
+llegada()}
+var e=d.createElement('style');
+e.textContent='.autocomplete-no-suggestion{padding:0!important}.tdlu,.tdlu:hover{display:block;padding:14px 12px;color:#1a1714;font-size:15px;line-height:1.35;text-decoration:underline;text-underline-offset:3px}'
+/* tapa el "VER DECANT" que viene dibujado en la foto */
++'.block-composed-images__item-link[href*="/por-genero/"] .block-composed-images__item-overlay{container-type:inline-size}'
++'.block-composed-images__item-link[href*="/por-genero/"] .block-composed-images__item-overlay::after{content:"VER PERFUMES";position:absolute;left:50%;top:67.2%;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:32%;height:10.4%;min-height:20px;padding:0 3cqw;background:#3d2a22;color:#fff;font:400 max(9px,3.9cqw)/1 "Work Sans",sans-serif;letter-spacing:.02em;white-space:nowrap}';
+d.head.appendChild(e);
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',armar);else armar();
+})(window,document);
