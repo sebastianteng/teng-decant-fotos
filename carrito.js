@@ -211,3 +211,34 @@ e.textContent='.autocomplete-no-suggestion{padding:0!important}.tdlu,.tdlu:hover
 d.head.appendChild(e);
 if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',armar);else armar();
 })(window,document);
+/* Teng Decant: "También te puede gustar" (comparten notas) al final de cada producto. Los datos salen de herramientas/generar_parecidos.js */
+(function(w,d){
+var J='https://sebastianteng.github.io/teng-decant-fotos/parecidos.json';
+function armar(){
+var s=d.querySelector('section.product-vip'),i=d.querySelector('#add_to_cart-form input[name="product"]');
+if(!s||!i||d.getElementById('tdsim'))return;
+w.fetch(J).then(function(r){return r.json()}).then(function(j){
+var v=d.getElementById('tdvis'),ya=v?[].map.call(v.querySelectorAll('a'),function(a){return a.pathname}):[];
+var l=(j.s[i.value]||[]).filter(function(x){return j.p[x[0]]&&ya.indexOf(j.p[x[0]][1])<0}).slice(0,4);
+if(l.length<2||d.getElementById('tdsim'))return;
+var c=d.createElement('div'),h=d.createElement('h2'),f=d.createElement('div');
+c.id='tdsim';h.textContent='También te puede gustar';c.appendChild(h);c.appendChild(f);
+l.forEach(function(x){
+var p=j.p[x[0]],a=d.createElement('a'),g=d.createElement('img'),n=d.createElement('span'),o=d.createElement('small');
+a.href=p[1];g.src=j.img+p[2];g.alt='';g.loading='lazy';n.textContent=p[0];o.textContent=x[1];
+g.onerror=function(){a.remove();if(!f.children.length)c.remove()};
+a.appendChild(g);a.appendChild(n);a.appendChild(o);f.appendChild(a)});
+s.insertBefore(c,v)}).catch(function(){})}
+var e=d.createElement('style');
+e.textContent='#tdsim{margin-top:48px;padding-top:28px;border-top:1px solid #e6e1d9}'
++'#tdsim h2{margin:0 0 18px;font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:500;line-height:1.1;color:#1a1714}'
++'#tdsim div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}'
++'#tdsim a{color:#1a1714;text-decoration:none;font-size:15px;line-height:1.35}'
++'#tdsim span,#tdsim small{display:block}#tdsim small{margin-top:3px;font-size:13px;color:#6b4a2e}'
++'#tdsim a:hover span,#tdsim a:focus-visible span{text-decoration:underline;text-underline-offset:3px}'
++'#tdsim img{display:block;width:100%;aspect-ratio:1;object-fit:cover;margin-bottom:10px}'
++'@media(min-width:960px){#tdsim{margin-left:5%;margin-right:5%}}'
++'@media(max-width:639px){#tdsim{margin-top:32px}#tdsim div{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}}';
+d.head.appendChild(e);
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',armar);else armar();
+})(window,document);
