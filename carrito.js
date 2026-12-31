@@ -114,6 +114,11 @@ function producto(){
 var f=d.getElementById('add_to_cart-form'),i=f&&f.querySelector('input[name="product"]'),pr=d.querySelector('.product-vip__right-container .product-vip__price');
 if(!f||!i||!pr||d.getElementById('tdpr'))return;
 var id=i.value;
+/* "Inspirado en": lo que diga la descripcion. Si el perfume esta en notas.css manda ese (va en body, este en html) */
+var ds=[].filter.call(d.querySelectorAll('.product-vip__description'),function(c){return c.textContent.trim()})[0];
+if(ds){var cp=ds.cloneNode(true);[].forEach.call(cp.querySelectorAll('p,div,li,br'),function(z){z.parentNode.insertBefore(d.createTextNode('\n'),z);z.parentNode.insertBefore(d.createTextNode('\n'),z.nextSibling)});
+var mi=cp.textContent.match(/(?:^|\n|\.)\s*(?:dupe(?:\s+de)?|inspirad[oa]\s+en)\s*:?\s*([^.;|\n]{2,80})/i);
+if(mi&&!/^[a-zà-ÿ]/.test(mi[1]))d.documentElement.style.setProperty('--ins',JSON.stringify('Inspirado en '+mi[1].replace(/\s+/g,' ').trim()))}
 d.documentElement.classList.add('tdpr');
 var u=el('p');u.id='tdpr';pr.parentNode.insertBefore(u,pr.nextSibling);
 w.fetch(BASE+'usos.json').then(function(r){return r.json()}).catch(function(){return{}}).then(function(j){return j[id]||preguntar(id)}).then(function(s){u.textContent=frase(s||'')});
